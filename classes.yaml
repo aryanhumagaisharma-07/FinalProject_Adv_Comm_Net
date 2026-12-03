@@ -1,0 +1,18 @@
+# Group 17 - Topic 4: traffic classes for qos_app.py
+# Change this file while Ryu is running: the app reloads it within 2 seconds.
+
+switch_dpid: 1          # s1 (the switch in front of the bottleneck)
+uplink_port: 4          # s1-eth4 = the 10 Mbps bottleneck toward s2
+receiver_ip: 10.0.0.4   # h4
+default_queue: 2        # any other IP traffic to h4 goes to best effort
+
+classes:
+  - name: protected     # EF, e.g. video call (h1)
+    dscp: 46
+    queue: 0
+  - name: medium        # AF21, e.g. business data (h2)
+    dscp: 18
+    queue: 1
+  - name: best_effort   # unmarked bulk traffic (h3)
+    dscp: 0
+    queue: 2
