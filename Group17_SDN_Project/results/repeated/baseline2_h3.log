@@ -1,0 +1,39 @@
+Connecting to host 10.0.0.4, port 5203
+[  5] local 10.0.0.3 port 41307 connected to 10.0.0.4 port 5203
+[ ID] Interval           Transfer     Bitrate         Total Datagrams
+[  5]   0.00-1.00   sec  1.47 MBytes  12.3 Mbits/sec  1066  
+[  5]   1.00-2.00   sec  3.22 MBytes  27.0 Mbits/sec  2329  
+[  5]   2.00-3.00   sec  2.37 MBytes  19.8 Mbits/sec  1714  
+[  5]   3.00-4.00   sec  2.33 MBytes  19.6 Mbits/sec  1689  
+[  5]   4.00-5.00   sec  2.44 MBytes  20.4 Mbits/sec  1764  
+[  5]   5.00-6.00   sec  2.44 MBytes  20.5 Mbits/sec  1769  
+[  5]   6.00-7.00   sec   921 KBytes  7.54 Mbits/sec  651  
+[  5]   7.00-8.00   sec  3.29 MBytes  27.6 Mbits/sec  2381  
+[  5]   8.00-9.00   sec  2.58 MBytes  21.7 Mbits/sec  1871  
+[  5]   9.00-10.00  sec  2.59 MBytes  21.7 Mbits/sec  1875  
+[  5]  10.00-11.00  sec  2.42 MBytes  20.3 Mbits/sec  1752  
+[  5]  11.00-12.00  sec  1.85 MBytes  15.5 Mbits/sec  1341  
+[  5]  12.00-13.00  sec  3.03 MBytes  25.4 Mbits/sec  2194  
+[  5]  13.00-14.00  sec  2.42 MBytes  20.3 Mbits/sec  1752  
+[  5]  14.00-15.00  sec  2.28 MBytes  19.1 Mbits/sec  1652  
+[  5]  15.00-16.00  sec  2.24 MBytes  18.7 Mbits/sec  1619  
+[  5]  16.00-17.00  sec  2.22 MBytes  18.7 Mbits/sec  1611  
+[  5]  17.00-18.00  sec  2.34 MBytes  19.7 Mbits/sec  1698  
+[  5]  18.00-19.00  sec  2.54 MBytes  21.3 Mbits/sec  1838  
+[  5]  19.00-20.00  sec  1.98 MBytes  16.6 Mbits/sec  1434  
+[  5]  20.00-21.00  sec  3.05 MBytes  25.6 Mbits/sec  2211  
+[  5]  21.00-22.00  sec  2.45 MBytes  20.5 Mbits/sec  1772  
+[  5]  22.00-23.00  sec  2.07 MBytes  17.4 Mbits/sec  1501  
+[  5]  23.00-24.00  sec  2.54 MBytes  21.3 Mbits/sec  1837  
+[  5]  24.00-25.00  sec  2.39 MBytes  20.1 Mbits/sec  1733  
+[  5]  25.00-26.00  sec  2.50 MBytes  21.0 Mbits/sec  1810  
+[  5]  26.00-27.00  sec  2.11 MBytes  17.7 Mbits/sec  1527  
+[  5]  27.00-28.00  sec  2.54 MBytes  21.3 Mbits/sec  1842  
+[  5]  28.00-29.00  sec  2.23 MBytes  18.7 Mbits/sec  1613  
+[  5]  29.00-30.00  sec  2.63 MBytes  22.1 Mbits/sec  1908  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5]   0.00-30.00  sec  71.5 MBytes  20.0 Mbits/sec  0.000 ms  0/51754 (0%)  sender
+[  5]   0.00-30.12  sec  16.5 MBytes  4.60 Mbits/sec  0.909 ms  39806/51754 (77%)  receiver
+
+iperf Done.

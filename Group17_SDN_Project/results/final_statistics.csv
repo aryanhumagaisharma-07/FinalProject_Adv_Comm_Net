@@ -1,0 +1,13 @@
+Scenario,Host,Mean_Mbps,SD_Mbps,Jitter_ms,Loss_percent
+Baseline,h1,1.650,0.096,0.593,17.23
+Baseline,h2,3.443,0.110,0.733,13.53
+Baseline,h3,4.573,0.038,0.740,76.92
+QoS,h1,2.000,0.000,0.054,0
+QoS,h2,3.990,0.000,0.139,0
+QoS,h3,3.697,0.040,1.738,0
+QueueCap,h1,0.967,0.005,0.605,0
+QueueCap,h2,4.000,0.000,0.048,0
+QueueCap,h3,4.620,0.072,1.652,0
+Remapping,h1,2.000,0.000,0.674,0
+Remapping,h2,3.810,0.046,1.401,0
+Remapping,h3,3.597,0.091,2.874,0
