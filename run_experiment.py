@@ -104,6 +104,11 @@ def one_run(net, flows, duration, folder):
     time.sleep(duration + 4)
     sh('pkill iperf3')
     took = time.monotonic() - start
+    for _ in range(20):                 # a full queue can delay pings by
+        if sh('pgrep -x ping') == '':   # many seconds: let them finish
+            break
+        time.sleep(1)
+    sh('pkill -x ping')
     time.sleep(1)
 
     # proof counters (note: tc counters add up over all runs)
@@ -112,6 +117,17 @@ def one_run(net, flows, duration, folder):
     with open(os.path.join(folder, 'flows.txt'), 'w') as f:
         f.write(sh('ovs-ofctl -O OpenFlow13 dump-flows s1'))
     return took
+
+
+def wait_until_empty(timeout=40):
+    """Wait until no queue on s1-eth4 holds packets (backlog 0p)."""
+    time.sleep(2)
+    for _ in range(timeout):
+        backlog = re.findall(r'backlog \S+ (\d+)p', sh('tc -s class show dev s1-eth4'))
+        if all(p == '0' for p in backlog):
+            return
+        time.sleep(1)
+    print('    WARNING: queue still not empty after %d s' % timeout)
 
 
 # ---------- 5. read the result files ----------
@@ -170,6 +186,7 @@ def main():
     p.add_argument('--flows', default='ef,af,be', help='e.g. ef,be')
     p.add_argument('--duration', type=int, default=20)
     p.add_argument('--repeats', type=int, default=3)
+    p.add_argument('--cap', help='cap a queue before testing, e.g. 0:1 = q0 at 1 Mbps')
     a = p.parse_args()
     flows = [f.strip() for f in a.flows.split(',')]
     if os.geteuid() != 0:
@@ -189,6 +206,17 @@ def main():
         if a.queues != 'keep':
             print('* Queues: %s' % a.queues)
             sh('python3 %s %s' % (os.path.join(HERE, 'qos_setup.py'), a.queues))
+        if a.cap:
+            q, mbps = a.cap.split(':')
+            print('* Capping q%s at %s Mbps (min and max)' % (q, mbps))
+            sh('python3 %s %s %s' % (os.path.join(HERE, 'set_queue_rate.py'), q, mbps))
+        readback = sh('python3 %s show' % os.path.join(HERE, 'set_queue_rate.py')) + \
+            '\n--- Class rules on s1 ---\n' + \
+            sh('ovs-ofctl -O OpenFlow13 dump-flows s1 | grep cookie=0x17')
+        print(readback)
+        os.makedirs(os.path.join(RESULTS, a.tag), exist_ok=True)
+        with open(os.path.join(RESULTS, a.tag, 'setup.txt'), 'w') as f:
+            f.write(readback + '\n')
         print('* Warm-up ping (lets the switches learn the hosts)')
         net.pingAll(timeout=1)
 
@@ -231,7 +259,7 @@ def main():
                 print('    ping (EF) avg %s ms, loss %s%%'
                       % (fmt(ping_avg, 3), fmt(ping_loss, 1)))
                 out.flush()
-                time.sleep(5)   # let the queue empty before the next run
+                wait_until_empty()   # old packets must not leak into the next run
     finally:
         sh('pkill iperf3')
         net.stop()
